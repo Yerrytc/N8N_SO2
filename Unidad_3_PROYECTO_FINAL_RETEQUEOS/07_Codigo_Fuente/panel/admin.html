@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retequeños — Panel Administrador & Hub Operativo</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo-retequenos.png">
+  
+  <!-- Master Admin Stylesheet (Modular Architecture) -->
+  <link rel="stylesheet" href="css/admin.css?v=panel-crud1">
+  
+  <!-- Chart.js (Local Vendor + CDN Fallback) -->
+  <script src="js/admin/vendor/chart.umd.min.js?v=panel-crud1"></script>
+  <script>
+    if (typeof Chart === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"><\/script>');
+    }
+  </script>
+</head>
+<body class="auth-locked">
+  <section id="login-screen" class="login-screen" aria-labelledby="login-title">
+    <div class="login-brand">
+      <div class="login-eyebrow">RETEQUEÑOS · HUB OPERATIVO</div>
+      <img class="login-logo" src="assets/logo-retequenos.png" alt="Logotipo de Retequeños">
+      <div class="login-wordmark" aria-label="Retequeños"><span aria-hidden="true" style="--i:0">R</span><span aria-hidden="true" style="--i:1">e</span><span aria-hidden="true" style="--i:2">t</span><span aria-hidden="true" style="--i:3">e</span><span aria-hidden="true" style="--i:4">q</span><span aria-hidden="true" style="--i:5">u</span><span aria-hidden="true" style="--i:6">e</span><span aria-hidden="true" style="--i:7">ñ</span><span aria-hidden="true" style="--i:8">o</span><span aria-hidden="true" style="--i:9">s</span></div>
+      <p>El sabor que nos une.<br>El equipo que lo hace posible.</p>
+      <div class="login-brand-footer">HECHO CON PASIÓN, EN TACNA.</div>
+    </div>
+    <div class="login-panel">
+      <form id="login-form" class="login-card">
+        <span class="login-kicker">BIENVENIDO AL EQUIPO</span>
+        <h1 id="login-title">Todo listo para<br>un gran día.</h1>
+        <p>Ingresa a tu espacio de trabajo para gestionar la operación de Retequeños.</p>
+        <label for="login-username">Usuario</label>
+        <input id="login-username" name="username" autocomplete="username" placeholder="administrador o caja" required maxlength="40">
+        <label for="login-password">Contraseña</label>
+        <div class="login-password-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" required><button id="toggle-password" type="button" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div>
+        <div id="login-error" class="login-error" role="alert"></div>
+        <button id="login-submit" type="submit" class="btn btn-primary">Ingresar al sistema <span aria-hidden="true">→</span></button>
+        <div class="login-access-note">Acceso exclusivo para el equipo de Retequeños.</div>
+      </form>
+      <div class="login-panel-footer">RETEQUEÑOS OS <span>Operación con sabor.</span></div>
+    </div>
+  </section>
+
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <div class="brand-logo-wrap" style="padding: 20px 18px; display:flex; align-items:center; gap:12px; border-bottom:1px solid rgba(255,255,255,0.08);">
+      <div style="width:36px; height:36px; background:#FF2442; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#FFFFFF; font-weight:900; font-size:19px; box-shadow:0 4px 10px rgba(255,36,66,0.35); flex-shrink:0;">R</div>
+      <div>
+        <div class="brand-title" style="font-family:var(--font-display); font-size:16px; font-weight:800; color:#FFFFFF; display:flex; align-items:center; gap:6px;">
+          <span>Retequeños</span>
+          <span class="brand-badge" style="background:#FF2442; font-size:9.5px; padding:2px 5px; border-radius:4px;">ADMIN</span>
+        </div>
+        <div class="brand-subtitle" style="font-size:11px; color:#8E8A85; font-weight:500;">Hub Operativo & Analytics</div>
+      </div>
+    </div>
+
+    <div class="nav-section" style="font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:#6E6864; font-weight:800; padding:18px 20px 8px;">OPERACIÓN PRINCIPAL</div>
+<ul class="nav-list"><li class="nav-item"><button class="nav-btn" data-tab="tab-cash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M7 7V3h10v4M7 12h3M14 12h3M7 16h10"/></svg><span>Caja · Hoy</span></button></li></ul>
+    <ul class="nav-list">
+      <li class="nav-item">
+        <button class="nav-btn active" data-tab="tab-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+          <span>Dashboard & Métricas</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-btn" data-tab="tab-kanban">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><path d="M9 14h6"></path><path d="M9 10h6"></path><path d="M9 18h4"></path></svg>
+          <span>Pedidos KDS</span>
+          <span class="nav-badge pulse" id="badge-live-orders" style="background:#FF2442; color:#FFFFFF; font-weight:800;">7</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-btn" data-tab="tab-catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 4.9V17L12 22l-9-4.9V7z"></path><path d="M12 12l9-4.9"></path><path d="M12 12v10"></path><path d="M12 12L3 7.1"></path></svg>
+          <span>Menú & Stock</span>
+        </button>
+      </li>
+    </ul>
+
+<ul class="nav-list"><li class="nav-item"><button class="nav-btn" data-tab="tab-history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-7M3 3v6h6M12 7v5l3 2"/></svg><span>Historial de pedidos</span></button></li></ul>
+    <div class="nav-section" style="font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:#6E6864; font-weight:800; padding:18px 20px 8px;">CRECIMIENTO & VENTAS</div>
+    <ul class="nav-list">
+      <li class="nav-item">
+        <button class="nav-btn" data-tab="tab-promos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+          <span>Cupones & Ofertas</span>
+          
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-btn" data-tab="tab-customers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Clientes & Push</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-btn" data-tab="tab-surveys">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><path d="M9 10h6M9 13h4"></path></svg>
+          <span>Encuestas & Reseñas</span>
+          <span class="nav-badge" style="background:#10B981; color:#FFFFFF; font-weight:800;" id="badge-reviews">7</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="nav-section" style="font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:#6E6864; font-weight:800; padding:18px 20px 8px;">MÁS MÓDULOS</div>
+    <ul class="nav-list">
+      <li class="nav-item">
+        <button class="nav-btn" data-tab="tab-reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>Reportes</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-btn" data-tab="tab-users">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Usuarios</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer" style="padding:14px 14px; margin-top:auto; display:flex; flex-direction:column; gap:10px;">
+      <!-- Support Box -->
+      <div class="sidebar-help-card" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="showToast('Abriendo Centro de soporte...')">
+        <div style="width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg, #FF6B4A, #FF3038); display:flex; align-items:center; justify-content:center; color:#fff; font-size:15px; flex-shrink:0;">💬</div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:11.5px; font-weight:700; color:#FFFFFF;">¿Necesitas ayuda?</div>
+          <div style="font-size:10.5px; color:#9CA3AF; margin-top:1px; display:flex; align-items:center; gap:4px;">Centro de soporte <span>→</span></div>
+        </div>
+      </div>
+
+      <!-- User Pill -->
+      <div class="user-pill" style="display:flex; align-items:center; justify-content:space-between; padding:8px 8px; background:transparent;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="user-avatar" style="background:#FF2442; color:#fff; font-weight:800; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0;">AD</div>
+          <div class="user-info">
+            <div id="session-name" class="user-name" style="color:#FFFFFF; font-weight:700; font-size:12.5px;">Milton Flores</div>
+            <div id="session-role" class="user-role" style="color:#9CA3AF; font-size:10.5px;">Superadministrador</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="logout-btn" title="Cerrar sesión" aria-label="Cerrar sesión">↪</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Wrapper -->
+  <div id="main-wrapper">
+    
+    <!-- Top Header -->
+    <header class="admin-header">
+      <div class="header-left">
+        <div style="font-family:var(--font-display); font-size:20px; font-weight:800; color:#0F172A; letter-spacing:-0.02em; line-height:1.2;" id="page-heading">Dashboard & Métricas</div>
+        <div style="font-size:12px; color:var(--text-muted); font-weight:500; margin-top:2px;" id="page-subheading">Visión ejecutiva del negocio en tiempo real</div>
+      </div>
+
+      <div class="header-right">
+        <!-- Live Radar Beacon -->
+        <div class="live-sync-indicator" id="topbar-live-indicator" title="Conexión en tiempo real con tienda web activa">
+          <span class="radar-beacon">
+            <span class="radar-ping"></span>
+            <span class="radar-dot"></span>
+          </span>
+          <span>● En Vivo: Sincronizado</span>
+        </div>
+
+        <div class="store-status-pill" id="store-pill">
+          <span class="status-dot"></span>
+          <span>Tienda abierta</span>
+        </div>
+
+        <button class="btn btn-outline btn-sm" id="btn-sound-toggle" onclick="toggleAlertSound()" title="Alerta Sonora">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <span id="sound-toggle-text">Sonido: ON</span>
+        </button>
+
+        <a href="/" target="_blank" class="btn btn-outline btn-sm" style="border-color:#FDE68A; background:#FFFDF5; color:#D97706; font-weight:700;" title="Abrir Prototipo App Móvil en pestaña nueva">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          <span>Ver Tienda Web</span>
+        </a>
+
+        <button class="btn btn-primary btn-sm" id="topbar-action-btn" onclick="document.querySelector('[data-tab=tab-cash]').click()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span id="topbar-btn-text">+ Nuevo pedido</span>
+        </button>
+        <div style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg, #FF2442, #E61E3B); color:#FFFFFF; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(255,36,66,0.35); flex-shrink:0;" class="session-avatar">AD</div>
+      </div>
+    </header>
+
+    <!-- Main Content Tabs -->
+    <main>
+
+      <!-- TAB 1: DASHBOARD & ANALYTICS -->
+      <section id="tab-dashboard" class="tab-content active">
+        <!-- RFI-11: todo se calcula con los pedidos reales del servidor (anulados y por confirmar no cuentan como venta) -->
+        <div class="dash-date-picker-wrap">
+          <div class="dash-date-picker-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span id="dash-date-text">Hoy</span>
+          </div>
+        </div>
+
+        <div class="dash-kpi-grid">
+          <div class="dash-kpi-card"><div class="dash-kpi-top"><div class="dash-kpi-icon-wrap" style="background:#FEE2E2; color:#B91C1C;">S/</div><span class="dash-kpi-title">VENTAS DE HOY</span></div>
+            <div class="dash-kpi-mid"><div class="dash-kpi-value" id="kpi-sales">S/ 0.00</div></div><div class="dash-kpi-bottom" id="kpi-sales-trend">—</div></div>
+          <div class="dash-kpi-card"><div class="dash-kpi-top"><div class="dash-kpi-icon-wrap" style="background:#DBEAFE; color:#1D4ED8;">#</div><span class="dash-kpi-title">PEDIDOS DE HOY</span></div>
+            <div class="dash-kpi-mid"><div class="dash-kpi-value" id="kpi-orders-count">0</div></div><div class="dash-kpi-bottom" id="kpi-orders-trend">—</div></div>
+          <div class="dash-kpi-card"><div class="dash-kpi-top"><div class="dash-kpi-icon-wrap" style="background:#FEF3C7; color:#92400E;">≈</div><span class="dash-kpi-title">TICKET PROMEDIO</span></div>
+            <div class="dash-kpi-mid"><div class="dash-kpi-value" id="kpi-ticket">S/ 0.00</div></div><div class="dash-kpi-bottom dash-trend-neutral">Ventas de hoy ÷ pedidos</div></div>
+          <div class="dash-kpi-card"><div class="dash-kpi-top"><div class="dash-kpi-icon-wrap" style="background:#EDE9FE; color:#6D28D9;">⏳</div><span class="dash-kpi-title">EN CURSO</span></div>
+            <div class="dash-kpi-mid"><div class="dash-kpi-value" id="kpi-active">0</div></div><div class="dash-kpi-bottom dash-trend-neutral" id="kpi-active-detail">Nuevos, cocina y reparto</div></div>
+          <div class="dash-kpi-card"><div class="dash-kpi-top"><div class="dash-kpi-icon-wrap" style="background:#FFEDD5; color:#9A3412;">💳</div><span class="dash-kpi-title">PAGOS POR VERIFICAR</span></div>
+            <div class="dash-kpi-mid"><div class="dash-kpi-value" id="kpi-unverified">0</div></div><div class="dash-kpi-bottom dash-trend-neutral">Yape, Plin y transferencia</div></div>
+          <div class="dash-kpi-card"><div class="dash-kpi-top"><div class="dash-kpi-icon-wrap" style="background:#D1FAE5; color:#047857;">✓</div><span class="dash-kpi-title">VENTAS DEL MES</span></div>
+            <div class="dash-kpi-mid"><div class="dash-kpi-value" id="kpi-month">S/ 0.00</div></div><div class="dash-kpi-bottom dash-trend-neutral" id="kpi-month-detail">0 pedidos</div></div>
+        </div>
+
+        <div class="dash-grid-65-35">
+          <div class="card" style="position:relative; overflow:hidden;">
+            <div class="card-header" style="padding:16px 20px; border-bottom:1px solid #F3F4F6; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div class="card-title" style="font-size:15px; font-weight:800; color:#111827;" id="dash-curve-title">Ventas por hora de hoy</div>
+                <div class="card-subtitle" style="font-size:12px; color:#6B7280; margin-top:2px;" id="dash-curve-subtitle">—</div>
+              </div>
+              <div class="btn-group" style="display:inline-flex; background:#F3F4F6; border-radius:8px; padding:3px;">
+                <button class="btn btn-sm" id="btn-curve-hoy" onclick="setSalesCurvePeriod('hoy')" style="border:none; border-radius:6px; font-size:11.5px; padding:5px 14px; cursor:pointer;">Hoy</button>
+                <button class="btn btn-sm" id="btn-curve-semana" onclick="setSalesCurvePeriod('semana')" style="border:none; border-radius:6px; font-size:11.5px; padding:5px 14px; cursor:pointer;">7 días</button>
+              </div>
+            </div>
+            <div style="height:270px; position:relative; padding:16px 20px 10px;"><canvas id="chart-hourly-sales" aria-label="Gráfico de ventas" role="img"></canvas></div>
+          </div>
+
+          <div class="card" style="padding:16px 20px;">
+            <div class="card-header" style="padding:0 0 14px; border-bottom:1px solid #F3F4F6;">
+              <div class="card-title" style="font-size:15px; font-weight:800; color:#111827;">Pedidos de hoy por canal</div>
+              <div class="card-subtitle" style="font-size:12px; color:#6B7280; margin-top:2px;">Web/app, caja y WhatsApp · delivery y recojo</div>
+            </div>
+            <div id="dash-channel-list" style="display:flex; flex-direction:column; gap:10px; margin-top:16px;"></div>
+          </div>
+        </div>
+
+        <div class="dash-grid-50-50">
+          <div class="card" style="padding:16px 20px;">
+            <div class="card-header" style="padding:0 0 14px; border-bottom:1px solid #F3F4F6; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div class="card-title" style="font-size:15px; font-weight:800; color:#111827;">Top 5 productos más pedidos</div>
+                <div class="card-subtitle" id="top-products-subtitle" style="font-size:12px; color:#6B7280; margin-top:2px;">Unidades vendidas hoy</div>
+              </div>
+              <div class="btn-group" style="display:inline-flex; background:#F3F4F6; border-radius:8px; padding:3px;">
+                <button class="btn btn-sm" id="top-btn-hoy" onclick="renderTopProducts('hoy')" style="border:none; border-radius:6px; font-size:11.5px; padding:5px 14px; cursor:pointer;">Hoy</button>
+                <button class="btn btn-sm" id="top-btn-mes" onclick="renderTopProducts('mes')" style="border:none; border-radius:6px; font-size:11.5px; padding:5px 14px; cursor:pointer;">Este mes</button>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:14px; margin-top:16px;" id="top-products-list"></div>
+          </div>
+
+          <div class="card" style="padding:16px 20px;">
+            <div class="card-header" style="padding:0 0 14px; border-bottom:1px solid #F3F4F6;">
+              <div class="card-title" style="font-size:15px; font-weight:800; color:#111827;">Tiempos de hoy</div>
+              <div class="card-subtitle" style="font-size:12px; color:#6B7280; margin-top:2px;">Promedios medidos con la hora de cada cambio de estado</div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:16px;" id="dash-sla"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KDS & LIVE ORDERS — MONITOR DE COCINA Y DESPACHO EN VIVO -->
+      <section id="tab-kanban" class="tab-content">
+        
+        <!-- Header del Módulo KDS -->
+        <div class="kds-header">
+          <div class="kds-header-left">
+            <div class="kds-title-row">
+              <h1 class="kds-title">Monitor de Cocina y Despacho en Vivo</h1>
+              <span class="kds-live-tag">
+                <span class="kds-live-dot"></span>
+                <span>Actualización en tiempo real</span>
+              </span>
+            </div>
+            <div class="kds-subtitle">Gestiona todos tus pedidos, desde la recepción hasta la entrega.</div>
+          </div>
+          <div class="kds-header-right">
+            <div class="kds-time-display">
+              <span id="kds-current-date">Jue, 24 de Abr de 2025</span>
+              <span id="kds-current-time" class="kds-clock">20:18</span>
+            </div>
+            <div class="kds-online-status">
+              <span class="kds-green-dot"></span>
+              <span>Sistema en línea</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 KPI Cards Operativos -->
+        <div class="kds-kpi-grid">
+          <!-- KPI 1: Nuevos -->
+          <div class="kds-kpi-card">
+            <div class="kds-kpi-icon-wrap kds-icon-blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            </div>
+            <div class="kds-kpi-content">
+              <div class="kds-kpi-label">Nuevos</div>
+              <div class="kds-kpi-val" id="kpi-count-new">4</div>
+              <div class="kds-kpi-sub">Por aceptar</div>
+            </div>
+          </div>
+
+          <!-- KPI 2: En cocina -->
+          <div class="kds-kpi-card">
+            <div class="kds-kpi-icon-wrap kds-icon-orange">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"></path><line x1="6" y1="17" x2="18" y2="17"></line></svg>
+            </div>
+            <div class="kds-kpi-content">
+              <div class="kds-kpi-label">En cocina</div>
+              <div class="kds-kpi-val" id="kpi-count-kitchen">2</div>
+              <div class="kds-kpi-sub">Preparándose</div>
+            </div>
+          </div>
+
+          <!-- KPI 3: En delivery -->
+          <div class="kds-kpi-card">
+            <div class="kds-kpi-icon-wrap kds-icon-pink">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg>
+            </div>
+            <div class="kds-kpi-content">
+              <div class="kds-kpi-label">En delivery</div>
+              <div class="kds-kpi-val" id="kpi-count-delivery">2</div>
+              <div class="kds-kpi-sub">En camino</div>
+            </div>
+          </div>
+
+          <!-- KPI 4: Entregados hoy -->
+          <div class="kds-kpi-card">
+            <div class="kds-kpi-icon-wrap kds-icon-green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div class="kds-kpi-content">
+              <div class="kds-kpi-label">Entregados hoy</div>
+              <div class="kds-kpi-val-row">
+                <span class="kds-kpi-val" id="kpi-count-delivered">12</span>
+                <span class="kds-pill-badge kds-pill-green">↑ +20%</span>
+              </div>
+              <div class="kds-kpi-sub">vs. ayer</div>
+            </div>
+          </div>
+
+          <!-- KPI 5: Tiempo prom. cocina -->
+          <div class="kds-kpi-card">
+            <div class="kds-kpi-icon-wrap kds-icon-purple">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div class="kds-kpi-content">
+              <div class="kds-kpi-label">Tiempo prom. cocina</div>
+              <div class="kds-kpi-val-row">
+                <span class="kds-kpi-val" id="kpi-avg-time">8 min</span>
+                <span class="kds-pill-badge kds-pill-green-soft">↓ -2 min</span>
+              </div>
+              <div class="kds-kpi-sub">Última hora</div>
+            </div>
+          </div>
+
+          <!-- KPI 6: Con retraso -->
+          <div class="kds-kpi-card">
+            <div class="kds-kpi-icon-wrap kds-icon-red">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <div class="kds-kpi-content">
+              <div class="kds-kpi-label">Con retraso</div>
+              <div class="kds-kpi-val" id="kpi-count-delayed" style="color:#DC2626;">1</div>
+              <div class="kds-kpi-sub">> 20 minutos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Búsqueda y Filtros Compacta -->
+        <div class="kds-filter-bar">
+          <div class="kds-search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="kds-search-input" placeholder="Buscar por código, cliente o producto..." oninput="handleKDSFilterChange()">
+          </div>
+
+          <div class="kds-filter-group">
+            <label class="kds-filter-label">Tipo de pedido</label>
+            <div class="kds-select-wrap">
+              <select id="kds-filter-type" onchange="handleKDSFilterChange()">
+                <option value="all">Todos</option>
+                <option value="app">App</option>
+                <option value="web">Web</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="caja">Caja</option>
+                <option value="pickup">Recojo</option>
+                <option value="delivery">Delivery</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kds-filter-group">
+            <label class="kds-filter-label">Estado de pago</label>
+            <div class="kds-select-wrap">
+              <select id="kds-filter-payment" onchange="handleKDSFilterChange()">
+                <option value="all">Todos</option>
+                <option value="confirmado">Confirmado</option>
+                <option value="verificado">Verificado</option>
+                <option value="por_verificar">Por verificar</option>
+                <option value="efectivo">Efectivo</option>
+                <option value="contraentrega">Contraentrega</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kds-filter-group">
+            <label class="kds-filter-label">Prioridad</label>
+            <div class="kds-select-wrap">
+              <select id="kds-filter-priority" onchange="handleKDSFilterChange()">
+                <option value="all">Todas</option>
+                <option value="normal">Normal</option>
+                <option value="prioridad">Prioridad</option>
+                <option value="retrasados">Retrasados</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kds-filter-group">
+            <label class="kds-filter-label">Rango de tiempo</label>
+            <div class="kds-select-wrap">
+              <select id="kds-filter-range" onchange="handleKDSFilterChange()">
+                <option value="today">📅 Hoy</option>
+                <option value="1h">Última hora</option>
+                <option value="4h">Últimas 4 horas</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="kds-btn-clear" onclick="resetKDSFilters()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+            <span>Limpiar filtros</span>
+          </button>
+        </div>
+
+        <!-- Pedidos de la web que esperan el WhatsApp del cliente con su código para pasar a cocina -->
+        <div class="kds-pending-web" id="kds-pending-web" hidden>
+          <div class="kds-pending-web-header">
+            <div class="kds-col-title">Por confirmar (web)</div>
+            <span class="kds-col-count-pill kds-count-blue" id="count-pending-web">0</span>
+            <span class="kds-pending-web-hint">Confírmalo cuando el cliente escriba por WhatsApp con el código del pedido.</span>
+          </div>
+          <div class="kds-pending-web-list" id="list-pending-web"></div>
+        </div>
+
+        <!-- Capturas de pago que llegaron por WhatsApp sin un pedido claro: caja las abre, las asigna o las descarta -->
+        <div class="kds-pending-web" id="kds-receipt-reviews" hidden>
+          <div class="kds-pending-web-header">
+            <div class="kds-col-title">Capturas por revisar</div>
+            <span class="kds-col-count-pill kds-count-blue" id="count-receipt-reviews">0</span>
+            <span class="kds-pending-web-hint">Llegaron por WhatsApp sin un pedido identificable o con varios posibles. Asígnalas al pedido correcto; el pago sigue pendiente de verificación.</span>
+          </div>
+          <div class="kds-pending-web-list" id="list-receipt-reviews"></div>
+        </div>
+
+        <!-- Tablero Board KDS (4 Columnas) -->
+        <div class="kds-board-grid">
+          
+          <!-- Columna 1: Nuevos / Por aceptar -->
+          <div class="kds-column kds-col-new">
+            <div class="kds-column-header">
+              <div class="kds-col-title-left">
+                <div class="kds-col-icon-box kds-col-icon-new">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                </div>
+                <div>
+                  <div class="kds-col-title">Nuevos / Por aceptar</div>
+                  <div class="kds-col-sub">Pedidos pendientes de aceptación</div>
+                </div>
+              </div>
+              <span class="kds-col-count-pill kds-count-blue" id="count-new">4</span>
+            </div>
+            <div class="kds-column-cards" id="col-new">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Columna 2: En cocina -->
+          <div class="kds-column kds-col-kitchen">
+            <div class="kds-column-header">
+              <div class="kds-col-title-left">
+                <div class="kds-col-icon-box kds-col-icon-kitchen">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"></path><line x1="6" y1="17" x2="18" y2="17"></line></svg>
+                </div>
+                <div>
+                  <div class="kds-col-title">En cocina</div>
+                  <div class="kds-col-sub">Pedidos en preparación</div>
+                </div>
+              </div>
+              <span class="kds-col-count-pill kds-count-orange" id="count-kitchen">2</span>
+            </div>
+            <div class="kds-column-cards" id="col-kitchen">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Columna 3: En camino / Delivery -->
+          <div class="kds-column kds-col-delivery">
+            <div class="kds-column-header">
+              <div class="kds-col-title-left">
+                <div class="kds-col-icon-box kds-col-icon-delivery">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg>
+                </div>
+                <div>
+                  <div class="kds-col-title">En camino / Delivery</div>
+                  <div class="kds-col-sub">Pedidos en ruta de entrega</div>
+                </div>
+              </div>
+              <span class="kds-col-count-pill kds-count-pink" id="count-delivery">2</span>
+            </div>
+            <div class="kds-column-cards" id="col-delivery">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Columna 4: Entregados hoy -->
+          <div class="kds-column kds-col-delivered">
+            <div class="kds-column-header">
+              <div class="kds-col-title-left">
+                <div class="kds-col-icon-box kds-col-icon-delivered">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <div class="kds-col-title">Entregados hoy</div>
+                  <div class="kds-col-sub">Pedidos completados</div>
+                </div>
+              </div>
+              <span class="kds-col-count-pill kds-count-green" id="count-delivered">12</span>
+            </div>
+            <div class="kds-column-cards" id="col-delivered">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- TAB 3: MENU & CATALOG STOCK -->
+      <section id="tab-catalog" class="tab-content">
+        
+        <div class="card" style="margin-bottom:24px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Gestión de Catálogo y Control de Stock</div>
+              <div class="card-subtitle">Apaga el stock inmediatamente si un insumo se agota para proteger la experiencia del cliente</div>
+            </div>
+            <button class="btn btn-primary" onclick="openNewProductModal()">+ Agregar Nuevo Producto</button>
+          </div>
+
+          <div class="data-table-wrap">
+            <div class="table-toolbar">
+              <input type="text" class="search-input" placeholder="Filtrar productos o salsas..." onkeyup="filterCatalogTable(this.value)">
+              <div style="font-size:12.5px; color:var(--text-muted);">Total: <strong>49 productos activos</strong> en App</div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Producto / Ítem</th>
+                  <th>Categoría</th>
+                  <th>Precio Regular</th>
+                  <th>Precio Promo</th>
+                  <th>Salsas Incluidas</th>
+                  <th>Estado en App</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="catalog-table-body">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TAB 4: CUPONES & OFERTAS (REDISEÑO FIDEDIGNO) -->
+      <section id="tab-promos" class="tab-content">
+        
+        <!-- Header del Módulo -->
+        <div class="co-page-header">
+          <div class="co-header-icon">%</div>
+          <div>
+            <h1 class="co-header-title">Cupones & Ofertas</h1>
+            <p class="co-header-sub">Planifica, programa y controla promociones en la app móvil</p>
+          </div>
+        </div>
+
+        <!-- 4 Top KPI Cards -->
+        <div class="co-kpi-grid">
+          <!-- Card 1: Cupones activos -->
+          <div class="co-kpi-card" onclick="filterTableByStatus('Activo')" title="Filtrar cupones activos">
+            <div class="co-kpi-icon-wrap" style="background:#FEE2E2; color:#EF4444;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+            </div>
+            <div class="co-kpi-body">
+              <div class="co-kpi-label">Cupones activos</div>
+              <div class="co-kpi-value-row">
+                <span class="co-kpi-value" id="kpi-active-count">0</span>
+              </div>
+              <div class="co-kpi-sub" id="kpi-active-sub">de 28 cupones creados</div>
+            </div>
+            <div class="co-kpi-arrow">›</div>
+          </div>
+
+          <!-- Card 2: Programados hoy -->
+          <div class="co-kpi-card" onclick="filterTableByStatus('Programado')" title="Filtrar programados">
+            <div class="co-kpi-icon-wrap" style="background:#FFEDD5; color:#F97316;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <div class="co-kpi-body">
+              <div class="co-kpi-label">Programados hoy</div>
+              <div class="co-kpi-value-row">
+                <span class="co-kpi-value" id="kpi-scheduled-count">0</span>
+              </div>
+              <div class="co-kpi-sub">Se activarán automáticamente</div>
+            </div>
+            <div class="co-kpi-arrow">›</div>
+          </div>
+
+          <!-- Card 3: Próximos a vencer -->
+          <div class="co-kpi-card" onclick="filterTableExpiring()" title="Ver cupones por vencer">
+            <div class="co-kpi-icon-wrap" style="background:#FEF3C7; color:#D97706;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div class="co-kpi-body">
+              <div class="co-kpi-label">Próximos a vencer</div>
+              <div class="co-kpi-value-row">
+                <span class="co-kpi-value" id="kpi-expiring-count">0</span>
+              </div>
+              <div class="co-kpi-sub">Expiran en los próximos 3 días</div>
+            </div>
+            <div class="co-kpi-arrow">›</div>
+          </div>
+
+          <!-- Card 4: Tasa de canje -->
+          <div class="co-kpi-card" title="Pedidos de la web que usaron un cupón este mes">
+            <div class="co-kpi-icon-wrap" style="background:#FCE7F3; color:#EC4899;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            </div>
+            <div class="co-kpi-body">
+              <div class="co-kpi-label">Usos del mes</div>
+              <div class="co-kpi-value-row">
+                <span class="co-kpi-value" id="kpi-uses-month">0</span>
+              </div>
+              <div class="co-kpi-sub">Usos de cupones este mes</div>
+            </div>
+            <div class="co-kpi-arrow">›</div>
+          </div>
+        </div>
+
+        <!-- Planificador Semanal de Ofertas -->
+        <div class="co-planner-card" hidden>
+          <div class="co-planner-header">
+            <div class="co-planner-title-wrap">
+              <div class="co-planner-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </div>
+              <div>
+                <div class="co-planner-title">Planificador semanal de ofertas</div>
+                <div class="co-planner-sub">Organiza tus promociones por día y hora. Las ofertas se activarán automáticamente en la app.</div>
+              </div>
+            </div>
+
+            <div class="co-planner-controls">
+              <button class="co-btn-pill" type="button" onclick="showToast('Semana actual seleccionada')">Hoy</button>
+              <button class="co-btn-pill" type="button" onclick="navigateWeek(-1)" title="Semana anterior">‹</button>
+              <button class="co-btn-pill" type="button" onclick="navigateWeek(1)" title="Semana siguiente">›</button>
+              <div class="co-btn-pill" style="cursor:pointer;" onclick="showToast('Rango: Lun 29 Sep - Dom 5 Oct 2025')">
+                <span id="planner-range-text">Lun 29 Sep - Dom 5 Oct 2025</span>
+                <span style="font-size:10px; color:#6B7280;">▾</span>
+              </div>
+              <button class="co-btn-save" type="button" onclick="saveWeekSchedule()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                <span>Guardar programación</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="co-week-grid" id="co-week-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Middle 3-Column Layout: Form (47%) + Phone Preview (23%) + Right Stack (30%) -->
+        <div class="co-middle-grid co-middle-grid--two">
+          
+          <!-- COL 1: Crear / Editar cupón -->
+          <div class="co-card" id="form-card-container">
+            <div class="co-form-header">
+              <div class="co-form-header-icon">+</div>
+              <div>
+                <div class="co-form-title" id="form-coupon-title">Crear / Editar cupón</div>
+                <div class="co-form-sub">Completa la información y configura las reglas de tu promoción.</div>
+                <div class="co-form-sub" style="color:#92400E;">La tienda aplica código, monto fijo o porcentaje, pedido mínimo, estado y fechas. Segmento, horario y límite de usos todavía no se aplican. El aviso push va a todos los celulares con la app instalada.</div>
+              </div>
+            </div>
+
+            <form id="co-coupon-form" onsubmit="handleFormSubmit(event)">
+              <!-- Row 1: Código & Nombre interno -->
+              <div class="co-grid-2 co-form-group">
+                <div>
+                  <label class="co-form-label">Código del cupón *</label>
+                  <input type="text" id="form-code" class="co-input co-input-code" value="BIENVENIDO10" required placeholder="BIENVENIDO10" oninput="updateLivePreview()">
+                </div>
+                <div>
+                  <label class="co-form-label">Nombre interno *</label>
+                  <input type="text" id="form-name" class="co-input" value="Bienvenida nuevos usuarios" required placeholder="Bienvenida nuevos usuarios" oninput="updateLivePreview()">
+                </div>
+              </div>
+
+              <!-- Row 2: Tipo de beneficio & Valor -->
+              <div class="co-grid-2 co-form-group">
+                <div>
+                  <label class="co-form-label">Tipo de beneficio</label>
+                  <select id="form-benefit-type" class="co-input" onchange="handleBenefitTypeChange()">
+                    <option value="fixed" selected>Monto fijo (S/ OFF)</option>
+                    <option value="percent">Porcentaje (% OFF)</option>
+                    <option value="bogo">2x1 en producto</option>
+                    <option value="shipping">Envío gratis</option>
+                    <option value="gift">Producto de regalo</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="co-form-label">Valor del descuento *</label>
+                  <input type="text" id="form-discount-val" class="co-input" value="S/ 5.00" required oninput="updateLivePreview()">
+                </div>
+              </div>
+
+              <!-- Row 3: Pedido mínimo, Límite total, Límite cliente -->
+              <div class="co-grid-3 co-form-group">
+                <div>
+                  <label class="co-form-label">Pedido mínimo</label>
+                  <input type="text" id="form-min-order" class="co-input" value="S/ 20.00" oninput="updateLivePreview()">
+                </div>
+                <div>
+                  <label class="co-form-label">Límite total de usos</label>
+                  <input type="number" id="form-total-limit" class="co-input" value="999">
+                </div>
+                <div>
+                  <label class="co-form-label">Límite por cliente</label>
+                  <input type="number" id="form-user-limit" class="co-input" value="1">
+                </div>
+              </div>
+
+              <!-- Row 4: Fechas y Horarios (4 columns) -->
+              <div class="co-grid-4 co-form-group">
+                <div>
+                  <label class="co-form-label">Fecha de inicio</label>
+                  <div style="position:relative;">
+                    <input type="text" id="form-start-date" class="co-input" value="" placeholder="DD/MM/AAAA" style="padding-left:26px;">
+                    <span style="position:absolute; left:7px; top:7px; font-size:12px; color:#9CA3AF;">📅</span>
+                  </div>
+                </div>
+                <div>
+                  <label class="co-form-label">Fecha de expiración</label>
+                  <div style="position:relative;">
+                    <input type="text" id="form-end-date" class="co-input" value="" placeholder="DD/MM/AAAA" style="padding-left:26px;" oninput="updateLivePreview()">
+                    <span style="position:absolute; left:7px; top:7px; font-size:12px; color:#9CA3AF;">📅</span>
+                  </div>
+                </div>
+                <div>
+                  <label class="co-form-label">Hora de inicio</label>
+                  <div style="position:relative;">
+                    <input type="text" id="form-start-time" class="co-input" value="00:00" style="padding-left:26px;">
+                    <span style="position:absolute; left:7px; top:7px; font-size:12px; color:#9CA3AF;">🕒</span>
+                  </div>
+                </div>
+                <div>
+                  <label class="co-form-label">Hora de fin</label>
+                  <div style="position:relative;">
+                    <input type="text" id="form-end-time" class="co-input" value="23:59" style="padding-left:26px;">
+                    <span style="position:absolute; left:7px; top:7px; font-size:12px; color:#9CA3AF;">🕒</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 5: Días de activación -->
+              <div class="co-form-group">
+                <label class="co-form-label">Días de activación</label>
+                <div class="co-days-selector">
+                  <label class="co-day-checkbox"><input type="checkbox" name="days" value="Lun" checked> Lun</label>
+                  <label class="co-day-checkbox"><input type="checkbox" name="days" value="Mar" checked> Mar</label>
+                  <label class="co-day-checkbox"><input type="checkbox" name="days" value="Mié" checked> Mié</label>
+                  <label class="co-day-checkbox"><input type="checkbox" name="days" value="Jue" checked> Jue</label>
+                  <label class="co-day-checkbox"><input type="checkbox" name="days" value="Vie" checked> Vie</label>
+                  <label class="co-day-checkbox"><input type="checkbox" name="days" value="Sáb"> Sáb</label>
+                  <label class="co-day-checkbox"><input type="checkbox" name="days" value="Dom"> Dom</label>
+                </div>
+              </div>
+
+              <!-- Row 6: Segmento / audiencia -->
+              <div class="co-form-group">
+                <label class="co-form-label">Segmento / audiencia</label>
+                <div class="co-audience-pills">
+                  <button type="button" class="co-audience-pill active" onclick="setAudience('Todos', this)">Todos</button>
+                  <button type="button" class="co-audience-pill" onclick="setAudience('Nuevos', this)">Nuevos</button>
+                  <button type="button" class="co-audience-pill" onclick="setAudience('Frecuentes', this)">Frecuentes</button>
+                  <button type="button" class="co-audience-pill" onclick="setAudience('Inactivos', this)">Inactivos</button>
+                  <button type="button" class="co-audience-pill" onclick="setAudience('VIP', this)">VIP</button>
+                </div>
+              </div>
+
+              <!-- Row 7: Aplicar a -->
+              <div class="co-form-group">
+                <label class="co-form-label">Aplicar a</label>
+                <div class="co-radios-group">
+                  <label class="co-radio-label"><input type="radio" name="applyTo" value="all" checked> Toda la carta</label>
+                  <label class="co-radio-label"><input type="radio" name="applyTo" value="categories"> Categorías</label>
+                  <label class="co-radio-label"><input type="radio" name="applyTo" value="products"> Productos específicos</label>
+                </div>
+              </div>
+
+              <!-- Row 8: Toggles & Estado -->
+              <div class="co-toggle-row">
+                <div class="co-toggle-item">
+                  <label class="switch">
+                    <input type="checkbox" id="form-stackable">
+                    <span class="slider"></span>
+                  </label>
+                  <div class="co-toggle-info">
+                    <span class="co-toggle-title">Cupón acumulable</span>
+                    <span class="co-toggle-desc">Puede usarse junto a otras promos</span>
+                  </div>
+                </div>
+
+                <div class="co-toggle-item">
+                  <label class="switch">
+                    <input type="checkbox" id="form-public-app" checked>
+                    <span class="slider"></span>
+                  </label>
+                  <div class="co-toggle-info">
+                    <span class="co-toggle-title">Publicar en app</span>
+                    <span class="co-toggle-desc">Visible para clientes en la app móvil</span>
+                  </div>
+                </div>
+
+                <div class="co-toggle-item">
+                  <label class="switch">
+                    <input type="checkbox" id="form-send-push">
+                    <span class="slider"></span>
+                  </label>
+                  <div class="co-toggle-info">
+                    <span class="co-toggle-title">Enviar notificación push</span>
+                    <span class="co-toggle-desc">Avisa a todos los celulares con la app (te pide confirmar antes de enviar)</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="co-form-label" style="margin-bottom:3px;">Estado</label>
+                  <select id="form-status" class="co-input" style="font-weight:700; color:#15803D; padding:5px 8px;">
+                    <option value="Activo" selected>● Activo</option>
+                    <option value="Programado">● Programado</option>
+                    <option value="Pausado">● Pausado</option>
+                    <option value="Borrador">● Borrador</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Row 9: Botones de Acción -->
+              <div class="co-form-actions">
+                <button type="button" class="co-btn-draft" onclick="handleSaveDraft()">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  <span>Guardar borrador</span>
+                </button>
+                <button type="button" class="co-btn-schedule" onclick="handleScheduleCoupon()">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  <span>Programar cupón</span>
+                </button>
+                <button type="submit" class="co-btn-create">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+                  <span>Crear y publicar</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- COL 2: Vista previa en app móvil -->
+          <div class="co-card co-preview-card">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+              <div style="color:#FF2442; font-size:16px;">📱</div>
+              <div>
+                <div style="font-family:var(--font-display); font-size:14px; font-weight:800; color:#111827;">Vista previa en app móvil</div>
+                <div style="font-size:11px; color:#6B7280;">Así verán tus clientes este cupón</div>
+              </div>
+            </div>
+
+            <div class="co-phone-mockup">
+              <div class="co-phone-island"></div>
+              <div class="co-phone-status">
+                <span>9:41</span>
+                <div style="display:flex; gap:4px; font-size:10px;">
+                  <span>📶</span>
+                  <span>🔋</span>
+                </div>
+              </div>
+              <div class="co-phone-screen">
+                <div class="co-phone-logo">
+                  <span style="background:#FF2442; color:#fff; width:18px; height:18px; border-radius:4px; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:900;">R</span>
+                  <span>Retequeños</span>
+                </div>
+
+                <div class="co-phone-ticket">
+                  <div class="co-ticket-badge" id="preview-badge">¡BIENVENIDO!</div>
+                  <div class="co-ticket-value" id="preview-val"><span>S/ 5</span> OFF</div>
+                  <div class="co-ticket-desc" id="preview-desc">en tu primera compra</div>
+                  <div class="co-ticket-meta">
+                    <span id="preview-expires">📅 Válido hasta 30 oct 2025</span>
+                    <span id="preview-min">🛒 Pedido mínimo: S/ 20.00</span>
+                  </div>
+                  <button class="co-ticket-btn" type="button" tabindex="-1" aria-hidden="true">Usar cupón</button>
+                  <div class="co-ticket-terms">Ver términos y condiciones</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COL 3: Right Stacked Column (Rendimiento + Automatizaciones) -->
+          <div class="co-right-stack" hidden>
+            
+            <!-- Card B: Rendimiento de cupones -->
+            <div class="co-card" id="section-performance">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div style="color:#FF2442; font-size:16px;">📊</div>
+                  <div>
+                    <div style="font-family:var(--font-display); font-size:14px; font-weight:800; color:#111827;">Rendimiento de cupones</div>
+                    <div style="font-size:11px; color:#6B7280;">Canjes de los últimos 30 días</div>
+                  </div>
+                </div>
+                <a href="javascript:void(0)" onclick="showToast('Generando reporte analítico de cupones...')" style="font-size:11.5px; font-weight:700; color:#FF2442; text-decoration:none;">Ver reporte →</a>
+              </div>
+
+              <div class="co-perf-wrap">
+                <!-- Bar Chart -->
+                <div class="co-bars-chart-box">
+                  <div class="co-chart-yaxis">
+                    <span>400</span>
+                    <span>300</span>
+                    <span>200</span>
+                    <span>100</span>
+                    <span>0</span>
+                  </div>
+                  <div class="co-bars-chart">
+                    <div class="co-bar-col">
+                      <div class="co-bar-pillar coral-light" style="height:32px;" title="1 Sep: 140 canjes"></div>
+                      <span class="co-bar-date">1 Sep</span>
+                    </div>
+                    <div class="co-bar-col">
+                      <div class="co-bar-pillar" style="height:62px;" title="8 Sep: 280 canjes"></div>
+                      <span class="co-bar-date">8 Sep</span>
+                    </div>
+                    <div class="co-bar-col">
+                      <div class="co-bar-pillar coral-light" style="height:40px;" title="15 Sep: 160 canjes"></div>
+                      <span class="co-bar-date">15 Sep</span>
+                    </div>
+                    <div class="co-bar-col">
+                      <div class="co-bar-pillar coral-mid" style="height:55px;" title="22 Sep: 220 canjes"></div>
+                      <span class="co-bar-date">22 Sep</span>
+                    </div>
+                    <div class="co-bar-col">
+                      <div class="co-bar-pillar" style="height:84px;" title="30 Sep: 380 canjes"></div>
+                      <span class="co-bar-date">30 Sep</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Top Cupones List -->
+                <div>
+                  <div class="co-top-coupons-title">Top cupones</div>
+                  <div class="co-top-coupon-item">
+                    <span class="co-top-rank">1</span>
+                    <span class="co-top-code">MARTESRETQ</span>
+                    <span class="co-top-count">342</span>
+                  </div>
+                  <div class="co-top-coupon-item">
+                    <span class="co-top-rank">2</span>
+                    <span class="co-top-code">BIENVENIDO10</span>
+                    <span class="co-top-count">281</span>
+                  </div>
+                  <div class="co-top-coupon-item">
+                    <span class="co-top-rank">3</span>
+                    <span class="co-top-code">ENVIOGRATIS</span>
+                    <span class="co-top-count">198</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card C: Automatizaciones y reglas rápidas -->
+            <div class="co-card">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div style="color:#FF2442; font-size:16px;">⚙️</div>
+                  <div>
+                    <div style="font-family:var(--font-display); font-size:14px; font-weight:800; color:#111827;">Automatizaciones y reglas rápidas</div>
+                    <div style="font-size:11px; color:#6B7280;">Ahorra tiempo con reglas inteligentes.</div>
+                  </div>
+                </div>
+                <button class="co-btn-pill" style="font-size:11px; padding:3px 9px;" onclick="showToast('Nueva regla de automatización lista para configurar')">Nueva regla →</button>
+              </div>
+
+              <div class="co-rules-grid">
+                <div class="co-rule-card" onclick="applyRuleTemplate('baja_demanda')">
+                  <div class="co-rule-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  </div>
+                  <div>
+                    <div class="co-rule-title">Activar promo baja demanda</div>
+                    <div class="co-rule-desc">Se activa cuando las ventas bajan un 30%</div>
+                  </div>
+                </div>
+
+                <div class="co-rule-card" onclick="applyRuleTemplate('bienvenida')">
+                  <div class="co-rule-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                  </div>
+                  <div>
+                    <div class="co-rule-title">Cupón de bienvenida</div>
+                    <div class="co-rule-desc">Para nuevos usuarios automáticamente</div>
+                  </div>
+                </div>
+
+                <div class="co-rule-card" onclick="applyRuleTemplate('inactivos')">
+                  <div class="co-rule-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                  </div>
+                  <div>
+                    <div class="co-rule-title">Recuperación de inactivos</div>
+                    <div class="co-rule-desc">Envía un cupón a clientes sin pedidos en 30 días</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom Full-Width Table: Cupones activos y programados -->
+        <div class="co-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:32px; height:32px; background:#FEE2E2; color:#EF4444; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px;">🏷️</div>
+              <div>
+                <div style="font-family:var(--font-display); font-size:16px; font-weight:800; color:#111827;">Cupones activos y programados</div>
+                <div style="font-size:12px; color:#6B7280;">Gestiona todos tus cupones, edita, pausa o duplica fácilmente.</div>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="position:relative;">
+                <input type="text" id="co-search-table" placeholder="Buscar cupón..." class="co-input" style="padding-left:32px; width:220px; font-size:12.5px;" oninput="filterCouponsTable()">
+                <span style="position:absolute; left:10px; top:8px; font-size:13px; color:#9CA3AF;">🔍</span>
+              </div>
+              <button class="co-btn-pill" onclick="toggleTableFilterMenu()">
+                <span>⚙</span>
+                <span>Filtros</span>
+              </button>
+              <button class="co-btn-pill" onclick="exportCouponsCSV()">
+                <span>📥</span>
+                <span>Exportar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="co-table-wrap">
+            <table class="co-table">
+              <thead>
+                <tr>
+                  <th>CÓDIGO</th>
+                  <th>NOMBRE / DESCRIPCIÓN</th>
+                  <th>ESTADO</th>
+                  <th>VIGENCIA</th>
+                  <th>HORARIO</th>
+                  <th>SEGMENTO</th>
+                  <th>CANJES</th>
+                  <th>PUSH</th>
+                  <th style="text-align:right;">ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody id="co-table-body">
+                <!-- Injected by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TAB 5: CUSTOMERS & PUSH NOTIFICATIONS -->
+      <section id="tab-customers" class="tab-content">
+        
+        <div class="push-simulator-wrap">
+          
+          <!-- Push Campaign Composer -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Centro de Notificaciones Push Masivas</div>
+                <div class="card-subtitle">Envía promociones y recordatorios a los teléfonos de tus clientes</div>
+              </div>
+            </div>
+
+            <form id="push-form" onsubmit="handleSendPush(event)">
+              <div class="form-group">
+                <label class="form-label">Título de la Notificación</label>
+                <input type="text" id="push-title-input" class="form-control" value="¡Martes de Retequeños! 🥟🔥" required onkeyup="updatePushPreview()">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Cuerpo del Mensaje</label>
+                <textarea id="push-desc-input" class="form-control" rows="3" required onkeyup="updatePushPreview()">Pide hoy tu combo favorito con 20% de descuento usando el cupón MARTESRETQ. ¡Calientitos y crujientes!</textarea>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                <div class="form-group">
+                  <label class="form-label">Destino al Tocar la Notificación</label>
+                  <select class="form-control" id="push-target-screen">
+                    <option value="/app">Inicio de la tienda</option>
+                    <option value="/app/promociones">Promos y combos</option>
+                    <option value="/app/menu">Menú completo</option>
+                    <option value="/app/carrito">Carrito de pedido</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">A quién le llega</label>
+                  <div id="push-status" class="form-control" style="height:auto; line-height:1.4;">Consultando…</div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                <span id="push-send-label">Enviar notificación ahora</span>
+              </button>
+            </form>
+
+            <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--border);">
+              <div style="font-weight:700; font-size:13.5px; margin-bottom:12px;">Historial de Campañas Recientes</div>
+              <div id="push-history" style="font-size:12.5px; color:var(--text-muted); display:flex; flex-direction:column; gap:8px;">Consultando…</div>
+            </div>
+          </div>
+
+          <!-- Live Mobile Push Simulator -->
+          <div class="card" style="text-align:center;">
+            <div class="card-header" style="justify-content:center; margin-bottom:14px;">
+              <div class="card-title">Vista Previa en Dispositivo Móvil</div>
+            </div>
+
+            <div class="phone-mock">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div id="push-preview-clock" style="font-size:38px; font-weight:300; font-family:var(--font-display); margin-bottom:20px;">20:34</div>
+                <div id="push-preview-date" style="font-size:12px; opacity:0.8; margin-bottom:30px;">Martes, 2 de Septiembre</div>
+
+                <div class="push-bubble">
+                  <div class="push-bubble-header">
+                    <img src="assets/logo-retequenos.png" class="push-icon" alt="Logo">
+                    <span class="push-app-name">RETEQUEÑOS</span>
+                    <span class="push-time">Ahora</span>
+                  </div>
+                  <div class="push-title" id="preview-push-title">¡Martes de Retequeños! 🥟🔥</div>
+                  <div class="push-desc" id="preview-push-desc">Pide hoy tu combo favorito con 20% de descuento usando el cupón MARTESRETQ. ¡Calientitos y crujientes!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- TAB 5B: ENCUESTAS & RESEÑAS (feedback entrevista: reseñas sinceras, origen de la publicidad, cupón por encuesta) -->
+      <section id="tab-surveys" class="tab-content">
+
+        <div class="kpi-grid" id="survey-kpis">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="promo-grid">
+
+          <!-- Crear encuesta -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Crear Encuesta Rápida</div>
+                <div class="card-subtitle">Se muestra en la App tras la entrega y en un QR para carta, bolsas o afiches</div>
+              </div>
+            </div>
+
+            <form id="survey-form" onsubmit="handleCreateSurvey(event)">
+              <div class="form-group">
+                <label class="form-label">Título de la Encuesta</label>
+                <input type="text" id="sv-title" class="form-control" value="¿Cómo estuvo tu pedido?" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Preguntas Incluidas</label>
+                <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
+                  <label style="display:flex; align-items:center; gap:10px; font-size:13px; cursor:pointer;"><input type="checkbox" class="sv-q" checked> Calificación de 1 a 5 estrellas</label>
+                  <label style="display:flex; align-items:center; gap:10px; font-size:13px; cursor:pointer;"><input type="checkbox" class="sv-q" checked> ¿Dónde nos viste? (TikTok · Facebook/Instagram · Recomendación · Pasé por el local · Google)</label>
+                  <label style="display:flex; align-items:center; gap:10px; font-size:13px; cursor:pointer;"><input type="checkbox" class="sv-q" checked> ¿Qué podemos mejorar? (Cremas · Atención · Tiempo de entrega · Temperatura · Empaque)</label>
+                  <label style="display:flex; align-items:center; gap:10px; font-size:13px; cursor:pointer;"><input type="checkbox" class="sv-q" checked> Comentario libre / recomendación</label>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                <div class="form-group">
+                  <label class="form-label">Vigencia de la Encuesta</label>
+                  <input type="date" id="sv-until" class="form-control" value="2026-09-30">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Recompensa (cupón al responder)</label>
+                  <select id="sv-reward" class="form-control">
+                    <option value="2">S/ 2.00 de descuento</option>
+                    <option value="3" selected>S/ 3.00 de descuento</option>
+                    <option value="5">S/ 5.00 de descuento</option>
+                    <option value="0">Sin recompensa</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                <div class="form-group">
+                  <label class="form-label">Vencimiento del Cupón</label>
+                  <input type="date" id="sv-coupon-until" class="form-control" value="2026-09-30">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Si califica con 4-5 ★</label>
+                  <select id="sv-google" class="form-control">
+                    <option value="1" selected>Invitar a dejar reseña en Google</option>
+                    <option value="0">No hacer nada</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="padding:12px 14px; background:var(--surface-subtle); border-radius:var(--radius-sm); border:1px dashed var(--border); display:flex; align-items:center; gap:14px;">
+                <div style="width:64px; height:64px; background:repeating-conic-gradient(#242424 0 25%, #fff 0 50%) 0 0/16px 16px; border:3px solid #fff; outline:1px solid var(--border); flex:none;" title="QR de ejemplo"></div>
+                <div style="font-size:12px; color:var(--text-muted);">
+                  <div style="font-weight:700; color:var(--text-main);">QR de la encuesta</div>
+                  <div>Enlace: <code id="sv-link">retequenos.com/encuesta/ago-2026</code></div>
+                  <div>Imprímelo en la carta, bolsas o afiches. Las respuestas llegan aquí y al Excel.</div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%; margin-top:14px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
+                <span>Publicar Encuesta en App + QR</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Encuestas activas -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Encuestas Activas</div>
+                <div class="card-subtitle">Respuestas recibidas y cupones entregados</div>
+              </div>
+            </div>
+            <div id="surveys-list-container" style="display:flex; flex-direction:column; gap:10px;">
+              <!-- Rendered by JS -->
+            </div>
+            <div style="margin-top:16px; padding:12px 14px; background:#E7F6EE; border-radius:var(--radius-sm); border:1px solid rgba(31,157,98,0.2); font-size:12px; color:#187348;">
+              <strong>Regla activa:</strong> si el cliente da 4-5 ★, la App lo invita a dejar la reseña en Google. Si da 1-3 ★, el comentario queda solo aquí para corregir internamente.
+            </div>
+          </div>
+        </div>
+
+        <!-- Respuestas -->
+        <div class="card" style="margin-top:28px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Respuestas de Clientes</div>
+              <div class="card-subtitle">Reseñas, temas a mejorar y origen de la publicidad · exportable a Excel</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <select class="form-control" style="width:auto;" id="rv-filter" onchange="renderReviews()">
+                <option value="all">Todas las fuentes</option>
+                <option value="TikTok">TikTok</option>
+                <option value="Facebook / Instagram">Facebook / Instagram</option>
+                <option value="Recomendación">Recomendación</option>
+                <option value="Pasé por el local">Pasé por el local</option>
+                <option value="Google">Google</option>
+              </select>
+              <button class="btn btn-gold btn-sm" onclick="exportReviewsCSV()">⬇ Exportar a Excel (CSV)</button>
+            </div>
+          </div>
+          <div class="data-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Pedido</th>
+                  <th>Cliente</th>
+                  <th>★</th>
+                  <th>¿Dónde nos vio?</th>
+                  <th>Qué mejorar</th>
+                  <th>Comentario</th>
+                  <th>Cupón</th>
+                  <th>Google</th>
+                </tr>
+              </thead>
+              <tbody id="reviews-table-body">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <section id="tab-history" class="tab-content" aria-label="Historial de pedidos">
+        <div class="history-summary" id="history-summary"></div>
+        <div class="history-card">
+          <div class="history-card-heading"><div><h2>Todos los pedidos</h2><p>Consulta pedidos activos, entregados y cancelados.</p></div><button class="btn btn-outline" id="history-export">Exportar CSV</button></div>
+          <div class="history-filters">
+            <label class="history-search">Buscar pedido o cliente<input id="history-search" type="search" placeholder="Código, nombre o teléfono"></label>
+            <label>Estado<select id="history-status"><option value="">Todos los estados</option><option value="new">Nuevo</option><option value="kitchen">En cocina</option><option value="delivery">En reparto</option><option value="delivered">Entregado</option><option value="cancelled">Cancelado</option></select></label>
+            <label>Desde<input id="history-from" type="date"></label><label>Hasta<input id="history-to" type="date"></label>
+            <button class="btn btn-outline" id="history-reset">Limpiar</button>
+          </div>
+          <p id="history-feedback" role="status"></p>
+          <div class="history-table-wrap"><table class="history-table"><thead><tr><th>Pedido / Fecha</th><th>Cliente</th><th>Modalidad</th><th>Estado</th><th>Pago</th><th>Total</th><th>Detalle</th></tr></thead><tbody id="history-rows"></tbody></table></div>
+          <div class="history-pagination"><span id="history-count" aria-live="polite"></span><div><button id="history-prev" class="btn btn-outline">Anterior</button><button id="history-next" class="btn btn-outline">Siguiente</button></div></div>
+        </div>
+      </section>
+      <section id="tab-users" class="tab-content" aria-label="Usuarios">
+        <div class="history-card users-intro"><h2>Un equipo, dos tipos de acceso</h2><p>El administrador gestiona el negocio. Caja se encarga de los pedidos y cobros del día.</p><div class="role-grid"><div><strong>Administrador</strong><p>Historial completo, métricas, catálogo, promociones y gestión de usuarios.</p></div><div><strong>Caja</strong><p>Nuevos pedidos, pagos, resumen del día y seguimiento de cocina y despacho.</p></div></div></div>
+        <div class="cash-layout">
+          <form id="users-form" class="history-card cash-form"><h2>Agregar usuario de caja</h2><p>Crea una cuenta para cada persona o punto de caja.</p>
+            <label>Nombre<input id="user-name" required minlength="3" maxlength="60" autocomplete="off" title="Solo letras, de 3 a 60 caracteres" placeholder="Caja de mostrador"></label>
+            <label>Usuario<input id="user-username" required minlength="3" maxlength="32" pattern="[a-z0-9][a-z0-9._\-]{2,31}" autocomplete="off" placeholder="caja2"></label>
+            <label>Contraseña<input id="user-password" type="password" required minlength="4" maxlength="128" autocomplete="new-password"></label>
+            <p class="form-feedback" id="users-feedback" role="status"></p><button class="btn btn-primary" type="submit">Crear usuario de caja</button>
+          </form>
+          <div class="history-card"><div class="history-card-heading"><h2>Usuarios del equipo</h2><button class="btn btn-outline" id="users-refresh">Actualizar</button></div><div class="history-table-wrap"><table class="history-table"><thead><tr><th>Nombre / Usuario</th><th>Tipo</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="users-rows"></tbody></table></div></div>
+        </div>
+        <div class="cash-layout" style="margin-top:16px;">
+          <form id="drivers-form" class="history-card cash-form"><h2>Motorizados</h2><p>n8n ofrece cada pedido de delivery al grupo sin datos del cliente; quien lo toma recibe la comanda completa en privado.</p>
+            <label>Nombre<input id="driver-name" required minlength="3" maxlength="60" autocomplete="off" placeholder="Pepe Ramos"></label>
+            <label>Celular (WhatsApp)<input id="driver-phone" required inputmode="numeric" pattern="9[0-9]{8}" maxlength="9" autocomplete="off" placeholder="9XXXXXXXX" title="9 dígitos, empieza con 9"></label>
+            <button class="btn btn-primary" type="submit">Agregar motorizado</button>
+            <label style="margin-top:14px;">Avisar al operador si nadie toma el pedido en (minutos)<input id="drivers-minutes" type="number" min="1" max="60" step="1" value="5"></label>
+            <button class="btn btn-outline" type="button" id="drivers-minutes-save">Guardar minutos</button>
+            <p class="form-feedback" id="drivers-n8n" role="status"></p>
+            <p class="form-feedback" id="drivers-feedback" role="status"></p>
+          </form>
+          <div class="history-card"><div class="history-card-heading"><h2>Motorizados registrados</h2></div><div class="history-table-wrap"><table class="history-table"><thead><tr><th>Nombre</th><th>Celular</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="drivers-rows"></tbody></table></div></div>
+        </div>
+      </section>
+      <section id="tab-cash" class="tab-content" aria-label="Caja del día">
+        <div id="cash-summary" class="history-summary"></div>
+        <div class="cash-layout">
+          <form id="cash-order-form" class="history-card cash-form">
+            <h2>Nuevo pedido</h2><p>Registra la venta y envía la comanda a cocina.</p>
+            <div class="cash-fields"><label>Cliente<input id="cash-customer" required minlength="3" maxlength="60" autocomplete="off" title="Solo letras, de 3 a 60 caracteres" placeholder="Nombre del cliente"></label><label>Teléfono<input id="cash-phone" type="tel" inputmode="numeric" maxlength="9" pattern="9[0-9]{8}" autocomplete="off" title="9 dígitos, empieza con 9" placeholder="Opcional (9 dígitos)"></label></div>
+            <div class="cash-fields"><label>Modalidad<select id="cash-mode"><option value="pickup">Recojo en tienda</option><option value="delivery">Delivery</option></select></label><label>Medio de pago<select id="cash-payment"><option>Efectivo</option><option>Yape</option><option>Plin</option><option>Transferencia</option></select></label></div>
+            <div id="cash-delivery-fields" hidden class="cash-fields"><label>Dirección<input id="cash-address" maxlength="300"></label><label>Costo de delivery (S/)<input id="cash-fee" type="number" min="0" max="100" step="0.10" value="0"></label></div>
+            <div class="cash-add-row"><label>Producto<select id="cash-product"><option value="">Cargando carta…</option></select></label><label>Cantidad<input id="cash-qty" type="number" min="1" max="99" value="1"></label><button id="cash-add" type="button" class="btn btn-outline">Agregar</button></div>
+            <div id="cash-cart" class="cash-cart"></div>
+            <label>Indicaciones / salsas<textarea id="cash-notes" maxlength="500" rows="2" placeholder="Salsas elegidas, referencias o indicaciones de preparación"></textarea></label>
+            <label class="cash-check"><input id="cash-paid" type="checkbox"> Pago recibido y confirmado</label>
+            <div class="cash-total"><span>Total del pedido</span><strong id="cash-total">S/ 0.00</strong></div>
+            <p id="cash-feedback" class="form-feedback" role="status"></p><button class="btn btn-primary" id="cash-save" type="submit">Registrar pedido</button>
+          </form>
+          <div class="history-card"><div class="history-card-heading"><div><h2>Pedidos de hoy</h2><p id="cash-day-label">Operación diaria · hora de Perú</p></div><button class="btn btn-outline" id="cash-refresh">Actualizar</button></div><p class="cash-scope-note">Los pagos confirmados incluyen ventas pendientes de entrega. Los pedidos sin fecha quedan disponibles para el administrador.</p><div class="history-table-wrap"><table class="history-table"><thead><tr><th>Pedido / Cliente</th><th>Estado / Pago</th><th>Total</th><th>Detalle</th></tr></thead><tbody id="cash-rows"></tbody></table></div></div>
+        </div>
+      </section>
+      <section id="tab-reports" class="tab-content" aria-label="Reportes de ventas">
+        <div class="report-banner"><div><span class="report-eyebrow">DATOS PARA DECIDIR</span><h2>Ventas, detalle y oportunidades</h2><p>Analiza el histórico y descubre qué puedes probar en la próxima campaña.</p></div><button class="btn btn-outline" id="report-refresh">Actualizar</button></div>
+        <div class="history-card report-filters"><label>Desde<input id="report-from" type="date"></label><label>Hasta<input id="report-to" type="date"></label><label>Canal<select id="report-channel"><option value="">Todos los canales</option><option value="caja">Caja</option><option value="app">App</option><option value="web">Web</option><option value="whatsapp">WhatsApp</option></select></label><label>Registros para exportar<select id="report-records"><option value="delivered">Ventas entregadas</option><option value="all">Todos los pedidos y estados</option></select></label><label class="report-check"><input id="report-undated" type="checkbox" checked> Incluir pedidos sin fecha</label><button class="btn btn-outline" id="report-reset">Todo el histórico</button></div>
+        <p class="report-feedback" id="report-feedback" role="status">Cargando reportes…</p>
+        <div class="report-export-bar"><span>Exportar selección:</span><a class="btn btn-outline" id="report-export-details">Detalle por producto · CSV</a><a class="btn btn-outline" id="report-export-orders">Pedidos completos · CSV</a><a class="btn btn-outline" id="report-export-metrics">Métricas y sugerencias · CSV</a><a class="btn btn-primary" id="report-export-json">Informe completo · JSON</a></div>
+        <p class="report-footnote">El detalle genera una fila por producto: suma el importe de línea, no los totales de pedido repetidos. El JSON conserva todos los campos disponibles. Las exportaciones usan los filtros actuales.</p>
+        <div id="report-summary" class="report-kpis"></div>
+        <div class="report-layout"><div class="report-main">
+          <div class="history-card report-panel"><h2>Evolución de ventas entregadas</h2><p>Por fecha de creación del pedido, en hora de Perú. Fechas sin ventas dentro del rango se muestran con cero.</p><div id="report-daily"></div></div>
+          <div class="history-card"><div class="history-card-heading"><div><h2>Productos más vendidos</h2><p>Unidades = presentaciones vendidas; importe bruto antes de descuentos y delivery.</p></div></div><div class="history-table-wrap"><table class="history-table"><thead><tr><th>Producto</th><th>Unidades</th><th>Pedidos</th><th>Importe bruto</th></tr></thead><tbody id="report-products"></tbody></table></div></div>
+          <div class="report-grid-two"><div class="history-card report-panel"><h2>Ventas por canal</h2><div id="report-channels"></div></div><div class="history-card report-panel"><h2>Ventas por medio de pago</h2><div id="report-payments"></div></div></div>
+          <div class="history-card report-panel"><h2>Productos que se compran juntos</h2><div id="report-pairs"></div></div>
+          <div class="history-card"><div class="history-card-heading"><div><h2>Detalle de la selección</h2><p id="report-order-count"></p></div></div><div class="history-table-wrap"><table class="history-table"><thead><tr><th>Pedido / Fecha</th><th>Cliente</th><th>Estado / Pago</th><th>Total</th><th>Detalle</th></tr></thead><tbody id="report-orders"></tbody></table></div><div class="history-pagination"><span id="report-page-label"></span><div><button class="btn btn-outline" id="report-prev">Anterior</button><button class="btn btn-outline" id="report-next">Siguiente</button></div></div></div>
+        </div><aside class="report-suggestions history-card report-panel"><span class="report-eyebrow">PRÓXIMOS PASOS</span><h2>Oportunidades para probar</h2><p id="report-confidence"></p><div id="report-suggestions"></div><p class="report-footnote">Las propuestas se actualizan con las ventas y los filtros. Revisa costos y disponibilidad antes de aplicarlas; ninguna campaña se activa automáticamente.</p></aside></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Detalle de Orden -->
+  <div class="modal-backdrop" id="modal-order-detail">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="mod-order-title">Detalle de Comanda #RTQ-2048</div>
+        <button class="btn-icon" onclick="closeOrderModal()">✕</button>
+      </div>
+      <div class="modal-body" id="mod-order-body">
+        <!-- Injected via JS -->
+      </div>
+      <div class="modal-footer" id="mod-order-footer">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Crear / Editar Producto -->
+  <div class="modal-backdrop" id="modal-new-product">
+    <div class="modal-box" style="max-width: 620px;">
+      <div class="modal-header">
+        <div class="modal-title" id="mod-product-title">+ Agregar Nuevo Producto al Menú</div>
+        <button class="btn-icon" onclick="closeProductModal()">✕</button>
+      </div>
+      <form id="product-form" onsubmit="handleSaveProduct(event)">
+        <input type="hidden" id="prod-edit-id" value="">
+        <div class="modal-body">
+          
+          <div class="form-group">
+            <label class="form-label">Icono o Emoji del Producto</label>
+            <div class="emoji-picker-row" id="emoji-picker">
+              <button type="button" class="emoji-btn selected" data-emoji="🥟" onclick="selectProductIcon('🥟')">🥟</button>
+              <button type="button" class="emoji-btn" data-emoji="🍱" onclick="selectProductIcon('🍱')">🍱</button>
+              <button type="button" class="emoji-btn" data-emoji="🧀" onclick="selectProductIcon('🧀')">🧀</button>
+              <button type="button" class="emoji-btn" data-emoji="🍫" onclick="selectProductIcon('🍫')">🍫</button>
+              <button type="button" class="emoji-btn" data-emoji="🥩" onclick="selectProductIcon('🥩')">🥩</button>
+              <button type="button" class="emoji-btn" data-emoji="🌮" onclick="selectProductIcon('🌮')">🌮</button>
+              <button type="button" class="emoji-btn" data-emoji="🥤" onclick="selectProductIcon('🥤')">🥤</button>
+              <button type="button" class="emoji-btn" data-emoji="🥫" onclick="selectProductIcon('🥫')">🥫</button>
+              <button type="button" class="emoji-btn" data-emoji="🍕" onclick="selectProductIcon('🍕')">🍕</button>
+              <button type="button" class="emoji-btn" data-emoji="🥧" onclick="selectProductIcon('🥧')">🥧</button>
+            </div>
+            <input type="hidden" id="prod-icon" value="🥟">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Nombre Comercial del Producto / Combo</label>
+            <input type="text" id="prod-name" class="form-control" placeholder="Ej. Tequeños de queso cheddar (10 unid.)" required>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label class="form-label">Categoría en Menú</label>
+              <select id="prod-cat" class="form-control" required>
+                <option value="Clásicos">Clásicos</option>
+                <option value="Combos">Combos</option>
+                <option value="Especiales">Especiales</option>
+                <option value="Pizzas">Pizzas</option>
+                <option value="Pastelitos">Pastelitos</option>
+                <option value="Bebidas">Bebidas</option>
+                <option value="Salsas">Salsas</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Presentación / Porción</label>
+              <input type="text" id="prod-qty" class="form-control" placeholder="Ej. 10 unidades, 20 unid. + 2 gaseosas" required value="10 unidades">
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label class="form-label">Precio Regular (Soles S/)</label>
+              <input type="number" step="0.10" id="prod-price" class="form-control" placeholder="16.00" required value="16.00">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Precio Promo (Opcional S/)</label>
+              <input type="number" step="0.10" id="prod-promo" class="form-control" placeholder="14.90 (dejar vacío si no aplica)">
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label class="form-label">Regla de Salsas Incluidas</label>
+              <select id="prod-sauces" class="form-control">
+                <option value="2 salsas gratis">2 salsas gratis (Estándar)</option>
+                <option value="1 salsa incluida">1 salsa incluida</option>
+                <option value="3 cremas incluidas">3 cremas incluidas (Promos)</option>
+                <option value="4 cremas incluidas">4 cremas incluidas (Promos)</option>
+                <option value="N/A">Sin salsas (Bebidas / Pizzas)</option>
+                <option value="Porción extra">Porción extra de salsa</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Etiqueta Destacada en App</label>
+              <select id="prod-badge" class="form-control">
+                <option value="">Ninguna</option>
+                <option value="MÁS VENDIDO">⭐ MÁS VENDIDO</option>
+                <option value="NUEVO">🔥 NUEVO</option>
+                <option value="RECOMENDADO">👑 RECOMENDADO</option>
+                <option value="PROMO">🏷️ PROMO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Descripción Apetecible</label>
+            <textarea id="prod-desc" class="form-control" rows="2" placeholder="Describe los ingredientes, texturas y acompañamientos..."></textarea>
+          </div>
+
+          <div style="padding:12px 14px; background:var(--surface-subtle); border-radius:var(--radius-sm); border:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <div style="font-weight:700; font-size:13px;">Disponible de inmediato en la App</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Los clientes podrán pedirlo desde el Inicio y Menú.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="prod-stock" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+        </div>
+        <div class="modal-footer" style="display:flex; justify-content:space-between;">
+          <div>
+            <button type="button" class="btn btn-danger btn-sm" id="btn-delete-product" style="display:none;" onclick="handleDeleteProduct()">
+              🗑️ Eliminar Producto
+            </button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline" onclick="closeProductModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btn-save-prod">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Guardar y Publicar en App</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+    <span id="toast-text">Acción realizada correctamente</span>
+  </div>
+
+
+  <!-- Modular Data Stores -->
+  <script src="js/admin/data/catalog.data.js?v=panel-crud1"></script>
+  <script src="js/admin/data/coupons.data.js?v=panel-crud1"></script>
+  <script src="js/admin/data/orders.data.js?v=panel-crud1"></script>
+  <script src="js/admin/data/analytics.data.js?v=panel-crud1"></script>
+
+  <!-- Services -->
+  <script src="js/admin/services/audio.service.js?v=panel-crud1"></script>
+  <script src="js/admin/services/toast.service.js?v=panel-crud1"></script>
+  <script src="js/admin/services/sync.service.js?v=panel-crud1"></script>
+
+  <!-- Feature Modules -->
+  <script src="js/admin/modules/dashboard.module.js?v=panel-crud1"></script>
+  <script src="js/admin/modules/kanban.module.js?v=panel-crud1"></script>
+  <script src="js/admin/modules/catalog.module.js?v=panel-crud1"></script>
+  <script src="js/admin/modules/promos.module.js?v=panel-crud3"></script>
+  <script src="js/admin/modules/customers.module.js?v=panel-crud2"></script>
+  <script src="js/admin/modules/surveys.module.js?v=panel-crud1"></script>
+
+  <!-- App Bootstrap & Orchestration -->
+  <script src="js/admin/modules/history.module.js?v=panel-crud1"></script>
+  <script src="js/admin/services/auth.service.js?v=panel-crud1"></script>
+  <script src="js/admin/modules/users.module.js?v=panel-crud1"></script>
+  <script src="js/admin/modules/drivers.module.js?v=panel-crud1"></script>
+  <script src="js/admin/modules/cash.module.js?v=panel-crud1"></script>
+  <script src="js/admin/modules/reports.module.js?v=panel-crud1"></script>
+  <script src="js/admin/app.js?v=panel-crud1"></script>
+</body>
+</html>

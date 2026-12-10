@@ -1,0 +1,29 @@
+﻿LINKS DEL PROYECTO RETEQUENOS (RETEQUE-OS / SIMAP-R)
+Actualizado: 10 de diciembre de 2026
+
+CODIGO
+- Repositorio (GitHub): https://github.com/miltom123/RETEQUE-OS
+- Rama de despliegue en AWS: https://github.com/miltom123/RETEQUE-OS/tree/despliegue-aws
+- Pull request n.o 7 (abierto, sin fusionar): https://github.com/miltom123/RETEQUE-OS/pull/7
+
+SISTEMA EN OPERACION (servidor AWS EC2, IP 13.184.206.47)
+- Tienda web de los clientes: https://api.13-184-206-47.sslip.io/
+- Panel de administracion y caja: https://api.13-184-206-47.sslip.io/admin
+- Descarga de la app Android (APK): https://api.13-184-206-47.sslip.io/retequenos.apk
+- n8n (flujos de automatizacion, requiere cuenta): https://n8n.13-184-206-47.sslip.io/
+- WAHA (sesion de WhatsApp, requiere clave): https://waha.13-184-206-47.sslip.io/
+
+SERVICIOS EXTERNOS
+- Supabase (proyecto de la base de datos): https://supabase.com/dashboard/project/acbghlamggdcmdtddhev
+- WhatsApp del negocio (+51 960 665 634): https://wa.me/51960665634
+
+DOCUMENTOS DE ESTE PAQUETE
+- Proyecto_RETEQUE-OS_UPT.pdf (81 paginas)
+- Articulo_IMRD_RETEQUE-OS_UPT.pdf (85 paginas)
+- Manual_Despliegue_RETEQUE-OS_UPT.pdf (90 paginas)
+- Manual_Usuario_RETEQUE-OS_UPT.pdf (83 paginas)
+
+NOTAS
+- El panel, n8n, WAHA y Supabase piden usuario y contrasena; no se incluyen aqui.
+- Las direcciones sslip.io dependen de la IP del servidor; si la IP cambia, cambian los enlaces.
+- Supabase usa el plan gratuito: si el proyecto se pausa por inactividad, la tienda deja de cargar la carta hasta reanudarlo.

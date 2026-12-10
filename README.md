@@ -48,3 +48,23 @@ El prototipo se probó en una computadora de desarrollo: la lógica de los pedid
 ## Enlaces
 
 - Carpeta de Drive del proyecto: https://drive.google.com/drive/folders/1D0T0N4jpK7AIfQZyX4QkX4prb8k3Pmf_?usp=sharing
+
+
+## Unidad III: Proyecto final RETEQUE-OS (SIMAP-R)
+
+Sitio con todo el material: https://yerrytc.github.io/N8N_SO2/
+
+Guía rápida: [`Unidad_3_PROYECTO_FINAL_RETEQUEOS/00_LEEME_PRIMERO.md`](Unidad_3_PROYECTO_FINAL_RETEQUEOS/00_LEEME_PRIMERO.md)
+
+| N.º | Requisito | Archivo | Páginas |
+|---|---|---|---|
+| 1 | Proyecto académico | [PDF](Unidad_3_PROYECTO_FINAL_RETEQUEOS/01_Proyecto/Proyecto_RETEQUE-OS_UPT.pdf) · [Word](Unidad_3_PROYECTO_FINAL_RETEQUEOS/01_Proyecto/Proyecto_RETEQUE-OS_UPT.docx) | 81 |
+| 2 | Artículo IMRD | [PDF](Unidad_3_PROYECTO_FINAL_RETEQUEOS/02_Articulo_IMRD/Articulo_IMRD_RETEQUE-OS_UPT.pdf) · [Word](Unidad_3_PROYECTO_FINAL_RETEQUEOS/02_Articulo_IMRD/Articulo_IMRD_RETEQUE-OS_UPT.docx) | 85 |
+| 3 | Manual de despliegue | [PDF](Unidad_3_PROYECTO_FINAL_RETEQUEOS/03_Manual_de_Despliegue/Manual_Despliegue_RETEQUE-OS_UPT.pdf) · [Word](Unidad_3_PROYECTO_FINAL_RETEQUEOS/03_Manual_de_Despliegue/Manual_Despliegue_RETEQUE-OS_UPT.docx) | 90 |
+| 4 | Manual de usuario | [PDF](Unidad_3_PROYECTO_FINAL_RETEQUEOS/04_Manual_de_Usuario/Manual_Usuario_RETEQUE-OS_UPT.pdf) · [Word](Unidad_3_PROYECTO_FINAL_RETEQUEOS/04_Manual_de_Usuario/Manual_Usuario_RETEQUE-OS_UPT.docx) | 83 |
+| 5 | Presentación | [PDF](Unidad_3_PROYECTO_FINAL_RETEQUEOS/05_Presentacion/RETEQUE-OS_Exposicion_Final.pdf) | 20 |
+| 6 | Sistema en línea | [Enlaces](Unidad_3_PROYECTO_FINAL_RETEQUEOS/06_Sistema_en_Linea/LINKS.txt) | — |
+| 7 | Código fuente | [Carpeta](Unidad_3_PROYECTO_FINAL_RETEQUEOS/07_Codigo_Fuente/) | — |
+| 8 | Evidencias | [Carpeta](Unidad_3_PROYECTO_FINAL_RETEQUEOS/08_Evidencias/) | — |
+| 9 | Video | [Carpeta](Unidad_3_PROYECTO_FINAL_RETEQUEOS/09_Video/) | — |
+
