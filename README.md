@@ -38,11 +38,11 @@ Universidad Privada de Tacna, Ingeniería de Sistemas. Docente: Dr. Renzo Albert
 
 | Carpeta | Contenido | Enlace |
 |---|---|---|
-| `investigacion/` | Informe del proyecto (81 páginas), informe final (FD05) y propuesta del proyecto (FD06) | [PDF](investigacion/informe.pdf) · [Word](investigacion/informe.docx) · [FD05](investigacion/FD05_Informe_ProyectoFinal_Retequeños-TARQUI-FLORES-DONGO.pdf) · [FD06](investigacion/FD06_Propuesta_Proyecto_Retequeños-TARQUI-FLORES-DONGO.pdf) |
+| `investigacion/` | Informe del proyecto (81 páginas) | [PDF](investigacion/informe.pdf) · [Word](investigacion/informe.docx) |
 | `investigacion/articulos/` | Artículo IMRD (85 páginas) | [PDF](investigacion/articulos/Articulo_IMRD_RETEQUE-OS_UPT.pdf) · [Word](investigacion/articulos/Articulo_IMRD_RETEQUE-OS_UPT.docx) |
-| `diseno/arquitectura/` | Informe SAD, arquitectura del sistema y diseño del despliegue de n8n | [Carpeta](diseno/arquitectura/) |
+| `diseno/arquitectura/` | Arquitectura del sistema y diseño del despliegue de n8n | [Carpeta](diseno/arquitectura/) |
 | `diseno/diagramas/` | 5 diagramas: infraestructura, flujo de un pedido, agente de IA, flujos de n8n y línea de tiempo | [Carpeta](diseno/diagramas/) |
-| `diseno/requerimientos/` | Informes de factibilidad (FD01), visión (FD02) y SRS (FD03), y cumplimiento de requerimientos | [Carpeta](diseno/requerimientos/) |
+| `diseno/requerimientos/` | Cumplimiento de requerimientos | [Carpeta](diseno/requerimientos/) |
 | `diseno/plan_pruebas/` | Pruebas automatizadas y la salida de su ejecución | [Carpeta](diseno/plan_pruebas/) |
 | `implementacion/codigo/` | Código fuente: API, panel, web, app Android y flujos de n8n | [Carpeta](implementacion/codigo/) |
 | `implementacion/scripts/` | Scripts de instalación y configuración en AWS | [Carpeta](implementacion/scripts/) |
