@@ -1,68 +1,56 @@
-# RETEQUE-OS: pedidos de restaurante por WhatsApp
+# Proyecto final: RETEQUE-OS (SIMAP-R), Sistemas Operativos II
 
-Proyecto grupal del curso **Sistemas Operativos II** (Universidad Privada de Tacna, Escuela de Ingeniería de Sistemas), a cargo del Dr. Renzo Alberto Taco Coayla.
+Universidad Privada de Tacna, Ingeniería de Sistemas. Docente: Dr. Renzo Alberto Taco Coayla.
 
-**Integrantes:** Milton H. Flores Chino, Manuel Andree Dongo Palza, Yerry Maycol Tarqui Collatupa, Kevin Elvis Hinojosa CalloApaza y Usher Damiron Halanocca Rojas.
+**Autores:** Dongo Palza, Manuel Andree (2023076842) · Flores Chino, Milton H. (2023078333) · Halanocca Rojas, Usher Damiron (2023076795) · Hinojosa Calloapaza, Kevin Elvis (2023078335) · Tarqui Collatupa, Yerry Maycol (2023078686).
 
-## ¿De qué trata el proyecto?
+## Estructura
 
-Muchos restaurantes pequeños reciben sus pedidos por WhatsApp: una persona lee cada mensaje, anota el pedido, confirma el pago y avisa a la cocina. Cuando hay muchos clientes a la vez, se pierden mensajes, se cometen errores y la gente espera de más.
+```
+./
+│
+├── investigacion/
+│   ├── informe.pdf  (y informe.docx)
+│   └── articulos/
+│
+├── diseno/
+│   ├── arquitectura/
+│   ├── diagramas/
+│   ├── requerimientos/
+│   └── plan_pruebas/
+│
+├── implementacion/
+│   ├── codigo/
+│   ├── scripts/
+│   ├── configuraciones/
+│   └── evidencias/
+│
+├── manuales/
+│   ├── usuario/
+│   └── tecnico/
+│
+├── presentacion/
+│
+└── README.md
+```
 
-Nuestra propuesta es que **el cliente haga su pedido por WhatsApp como siempre y el sistema se encargue del resto de forma automática**:
+## Dónde está cada cosa
 
-- Atiende al cliente y registra lo que pide.
-- Recibe y revisa la captura del pago.
-- Avisa a la cocina en una pantalla, con el estado de cada pedido.
-- Avisa al cliente cuando su pedido está listo y, si corresponde, en camino.
-- Siempre permite que una persona del restaurante intervenga cuando haga falta.
+| Carpeta | Contenido | Enlace |
+|---|---|---|
+| `investigacion/` | Informe del proyecto (81 páginas) | [PDF](investigacion/informe.pdf) · [Word](investigacion/informe.docx) |
+| `investigacion/articulos/` | Artículo IMRD (85 páginas) | [PDF](investigacion/articulos/Articulo_IMRD_RETEQUE-OS_UPT.pdf) · [Word](investigacion/articulos/Articulo_IMRD_RETEQUE-OS_UPT.docx) |
+| `diseno/arquitectura/` | Informe SAD, arquitectura del sistema y diseño del despliegue de n8n | [Carpeta](diseno/arquitectura/) |
+| `diseno/diagramas/` | 5 diagramas: infraestructura, flujo de un pedido, agente de IA, flujos de n8n y línea de tiempo | [Carpeta](diseno/diagramas/) |
+| `diseno/requerimientos/` | Informe SRS y cumplimiento de requerimientos | [Carpeta](diseno/requerimientos/) |
+| `diseno/plan_pruebas/` | Pruebas automatizadas y la salida de su ejecución | [Carpeta](diseno/plan_pruebas/) |
+| `implementacion/codigo/` | Código fuente: API, panel, web, app Android y flujos de n8n | [Carpeta](implementacion/codigo/) |
+| `implementacion/scripts/` | Scripts de instalación y configuración en AWS | [Carpeta](implementacion/scripts/) |
+| `implementacion/configuraciones/` | Docker Compose, Caddyfile, Dockerfile y Supabase | [Carpeta](implementacion/configuraciones/) |
+| `implementacion/evidencias/` | Capturas del despliegue, cronograma y enlaces del sistema en línea | [Carpeta](implementacion/evidencias/) |
+| `manuales/usuario/` | Manual de usuario (83 páginas) | [PDF](manuales/usuario/Manual_Usuario_RETEQUE-OS_UPT.pdf) · [Word](manuales/usuario/Manual_Usuario_RETEQUE-OS_UPT.docx) |
+| `manuales/tecnico/` | Manual de despliegue (90 páginas) | [PDF](manuales/tecnico/Manual_Despliegue_RETEQUE-OS_UPT.pdf) · [Word](manuales/tecnico/Manual_Despliegue_RETEQUE-OS_UPT.docx) |
+| `presentacion/` | Exposición final (20 diapositivas) y video | [PDF](presentacion/RETEQUE-OS_Exposicion_Final.pdf) |
 
-Para esto se usa una herramienta de automatización llamada **n8n**, que conecta WhatsApp con el resto del sistema.
-
-## ¿Qué hay en este repositorio?
-
-### Unidad I: investigación
-Se encuentra en esta misma carpeta, junto a este archivo:
-
-- `Artitculo_Grupo_n8n.docx` y `.pdf`: artículo con la revisión de la investigación sobre n8n y automatización.
-- `DIAPOS_N8N__nuevo.pdf`: diapositivas de la exposición.
-- `EnlaceDrive_GrupoN8N_40pds.txt`: enlace a la carpeta de Drive con los 40 artículos y fuentes consultadas.
-
-### Unidad II: diseño de la solución
-Se encuentra en la carpeta [`Unidad_2`](Unidad_2):
-
-- **Informe** (`Informe_U2_...docx` y `.pdf`): explica cómo quedaría instalado y funcionando el sistema. Incluye dónde se aloja, cómo se conecta, cómo se protege, cómo se hacen las copias de seguridad, cuánto costaría, quién se encarga de qué y cómo se probará.
-- **Diapositivas** (`DIAPOS_DISENO_U2_...pdf` y `.pptx`): resumen del informe para la exposición.
-- **Prototipo** (`Prototipo_U2`): una versión mínima del sistema hecha para comprobar que las reglas del diseño funcionan (por ejemplo, que un pedido no se registre dos veces y que no se pierdan mensajes). Tiene su propio `README.md` con las instrucciones para repetir las pruebas.
-
-## Lo más importante del diseño
-
-- **Dónde funciona:** en un servidor virtual en la nube (4 GB de memoria y 80 GB de disco), no en una computadora del restaurante.
-- **Seguridad:** solo quedan abiertos los accesos necesarios; el resto está cerrado y la administración se hace por una conexión privada.
-- **Copias de seguridad:** se guarda una copia cifrada cada día fuera del servidor, para recuperar el sistema en pocas horas si algo falla.
-- **Costo estimado:** unos S/ 264 al mes por la infraestructura, más lo que cobre WhatsApp por mensajes según el volumen de pedidos.
-
-## ¿Qué tan comprobado está?
-
-El prototipo se probó en una computadora de desarrollo: la lógica de los pedidos, la base de datos y la configuración pasaron las pruebas, incluyendo una simulación de 50 pedidos sin duplicados ni pérdidas. **Todavía no se probó en el servidor real ni con WhatsApp real**; eso se hará en la siguiente unidad.
-
-## Enlaces
-
-- Carpeta de Drive del proyecto: https://drive.google.com/drive/folders/1D0T0N4jpK7AIfQZyX4QkX4prb8k3Pmf_?usp=sharing
-
-
-## Unidad III: Proyecto final RETEQUE-OS (SIMAP-R)
-
-Sitio con todo el material: https://yerrytc.github.io/N8N_SO2/
-
-Guía rápida: [`Proyecto_Final/README.md`](Proyecto_Final/README.md)
-
-| N.º | Requisito | Archivo | Páginas |
-|---|---|---|---|
-| 1 | Proyecto académico | [PDF](Proyecto_Final/investigacion/informe.pdf) · [Word](Proyecto_Final/investigacion/informe.docx) | 81 |
-| 2 | Artículo IMRD | [PDF](Proyecto_Final/investigacion/articulos/Articulo_IMRD_RETEQUE-OS_UPT.pdf) · [Word](Proyecto_Final/investigacion/articulos/Articulo_IMRD_RETEQUE-OS_UPT.docx) | 85 |
-| 3 | Manual de despliegue | [PDF](Proyecto_Final/manuales/tecnico/Manual_Despliegue_RETEQUE-OS_UPT.pdf) · [Word](Proyecto_Final/manuales/tecnico/Manual_Despliegue_RETEQUE-OS_UPT.docx) | 90 |
-| 4 | Manual de usuario | [PDF](Proyecto_Final/manuales/usuario/Manual_Usuario_RETEQUE-OS_UPT.pdf) · [Word](Proyecto_Final/manuales/usuario/Manual_Usuario_RETEQUE-OS_UPT.docx) | 83 |
-| 5 | Presentación | [PDF](Proyecto_Final/presentacion/RETEQUE-OS_Exposicion_Final.pdf) | 20 |
-| 6 | Sistema en línea | [Enlaces](Proyecto_Final/implementacion/evidencias/sistema_en_linea/LINKS.txt) | — |
-| 7 | Código fuente | [Carpeta](Proyecto_Final/implementacion/codigo/) | — |
-
+## En línea
+Tienda, panel, APK y demás enlaces: [`implementacion/evidencias/sistema_en_linea/LINKS.txt`](implementacion/evidencias/sistema_en_linea/LINKS.txt). Código original: https://github.com/miltom123/RETEQUE-OS (rama `despliegue-aws`).
