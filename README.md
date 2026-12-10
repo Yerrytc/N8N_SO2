@@ -54,15 +54,15 @@ El prototipo se probó en una computadora de desarrollo: la lógica de los pedid
 
 Sitio con todo el material: https://yerrytc.github.io/N8N_SO2/
 
-Guía rápida: [`Unidad_3_PROYECTO_FINAL_RETEQUEOS/00_LEEME_PRIMERO.md`](Unidad_3_PROYECTO_FINAL_RETEQUEOS/00_LEEME_PRIMERO.md)
+Guía rápida: [`Proyecto_Final/README.md`](Proyecto_Final/README.md)
 
 | N.º | Requisito | Archivo | Páginas |
 |---|---|---|---|
-| 1 | Proyecto académico | [PDF](Unidad_3_PROYECTO_FINAL_RETEQUEOS/01_Proyecto/Proyecto_RETEQUE-OS_UPT.pdf) · [Word](Unidad_3_PROYECTO_FINAL_RETEQUEOS/01_Proyecto/Proyecto_RETEQUE-OS_UPT.docx) | 81 |
-| 2 | Artículo IMRD | [PDF](Unidad_3_PROYECTO_FINAL_RETEQUEOS/02_Articulo_IMRD/Articulo_IMRD_RETEQUE-OS_UPT.pdf) · [Word](Unidad_3_PROYECTO_FINAL_RETEQUEOS/02_Articulo_IMRD/Articulo_IMRD_RETEQUE-OS_UPT.docx) | 85 |
-| 3 | Manual de despliegue | [PDF](Unidad_3_PROYECTO_FINAL_RETEQUEOS/03_Manual_de_Despliegue/Manual_Despliegue_RETEQUE-OS_UPT.pdf) · [Word](Unidad_3_PROYECTO_FINAL_RETEQUEOS/03_Manual_de_Despliegue/Manual_Despliegue_RETEQUE-OS_UPT.docx) | 90 |
-| 4 | Manual de usuario | [PDF](Unidad_3_PROYECTO_FINAL_RETEQUEOS/04_Manual_de_Usuario/Manual_Usuario_RETEQUE-OS_UPT.pdf) · [Word](Unidad_3_PROYECTO_FINAL_RETEQUEOS/04_Manual_de_Usuario/Manual_Usuario_RETEQUE-OS_UPT.docx) | 83 |
-| 5 | Presentación | [PDF](Unidad_3_PROYECTO_FINAL_RETEQUEOS/05_Presentacion/RETEQUE-OS_Exposicion_Final.pdf) | 20 |
-| 6 | Sistema en línea | [Enlaces](Unidad_3_PROYECTO_FINAL_RETEQUEOS/06_Sistema_en_Linea/LINKS.txt) | — |
-| 7 | Código fuente | [Carpeta](Unidad_3_PROYECTO_FINAL_RETEQUEOS/07_Codigo_Fuente/) | — |
+| 1 | Proyecto académico | [PDF](Proyecto_Final/investigacion/informe.pdf) · [Word](Proyecto_Final/investigacion/informe.docx) | 81 |
+| 2 | Artículo IMRD | [PDF](Proyecto_Final/investigacion/articulos/Articulo_IMRD_RETEQUE-OS_UPT.pdf) · [Word](Proyecto_Final/investigacion/articulos/Articulo_IMRD_RETEQUE-OS_UPT.docx) | 85 |
+| 3 | Manual de despliegue | [PDF](Proyecto_Final/manuales/tecnico/Manual_Despliegue_RETEQUE-OS_UPT.pdf) · [Word](Proyecto_Final/manuales/tecnico/Manual_Despliegue_RETEQUE-OS_UPT.docx) | 90 |
+| 4 | Manual de usuario | [PDF](Proyecto_Final/manuales/usuario/Manual_Usuario_RETEQUE-OS_UPT.pdf) · [Word](Proyecto_Final/manuales/usuario/Manual_Usuario_RETEQUE-OS_UPT.docx) | 83 |
+| 5 | Presentación | [PDF](Proyecto_Final/presentacion/RETEQUE-OS_Exposicion_Final.pdf) | 20 |
+| 6 | Sistema en línea | [Enlaces](Proyecto_Final/implementacion/evidencias/sistema_en_linea/LINKS.txt) | — |
+| 7 | Código fuente | [Carpeta](Proyecto_Final/implementacion/codigo/) | — |
 
