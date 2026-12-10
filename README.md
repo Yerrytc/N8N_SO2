@@ -65,6 +65,4 @@ Guía rápida: [`Unidad_3_PROYECTO_FINAL_RETEQUEOS/00_LEEME_PRIMERO.md`](Unidad_
 | 5 | Presentación | [PDF](Unidad_3_PROYECTO_FINAL_RETEQUEOS/05_Presentacion/RETEQUE-OS_Exposicion_Final.pdf) | 20 |
 | 6 | Sistema en línea | [Enlaces](Unidad_3_PROYECTO_FINAL_RETEQUEOS/06_Sistema_en_Linea/LINKS.txt) | — |
 | 7 | Código fuente | [Carpeta](Unidad_3_PROYECTO_FINAL_RETEQUEOS/07_Codigo_Fuente/) | — |
-| 8 | Evidencias | [Carpeta](Unidad_3_PROYECTO_FINAL_RETEQUEOS/08_Evidencias/) | — |
-| 9 | Video | [Carpeta](Unidad_3_PROYECTO_FINAL_RETEQUEOS/09_Video/) | — |
 

@@ -15,8 +15,6 @@ Universidad Privada de Tacna, Ingeniería de Sistemas. Docente: Dr. Renzo Albert
 | 5 | Presentación | [PDF](05_Presentacion/RETEQUE-OS_Exposicion_Final.pdf) | 20 |
 | 6 | Sistema en línea | [Enlaces](06_Sistema_en_Linea/LINKS.txt) | — |
 | 7 | Código fuente | [Carpeta](07_Codigo_Fuente/) | — |
-| 8 | Evidencias | [Carpeta](08_Evidencias/) | — |
-| 9 | Video | [Carpeta](09_Video/) | — |
 
 Cada documento tiene más de 80 páginas y se entrega en PDF y en Word, sin archivos comprimidos.
 
